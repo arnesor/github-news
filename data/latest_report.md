@@ -1,27 +1,14 @@
-# GitHub New Releases Report 2026-12-01
+# GitHub New Releases Report 2026-12-02
 
-**[narwhals-dev/narwhals v2.30.0](https://github.com/narwhals-dev/narwhals/releases/tag/v2.30.0)**
+**[astral-sh/uv 0.13.12](https://github.com/astral-sh/uv/releases/tag/0.13.12)**
 
 ### Summary
-Narwhals v2.30.0 introduces *pizzlies*, a lightweight pure-Python dataframe backend, alongside improved thread safety for DuckDB and `narwhals.sql`. This release also delivers faster import times, new interval binning functionality, and numerous cross-backend parity bug fixes.
+uv 0.13.12 delivers updated OpenSSL dependencies across managed CPython installations alongside stricter handling for dynamic local package overrides. It also addresses documentation formatting to prevent shell redirection pitfalls when using version specifiers.
 
 ### Highlights
-- **Introduction of Pizzlies**: A new pure-Python eager dataframe library built on dicts of lists that adheres to the Narwhals API, featuring lazy frame projection pushdown and a pure-Python Parquet reader.
-- **DuckDB Thread Safety**: Improved thread safety for DuckDB and `narwhals.sql`, backed by a dedicated free-threading test suite.
-- **Import Performance & API Additions**: Faster `import narwhals` execution time, new `{Expr,Series}.bin_intervals` support, and plugin-customizable native object representations.
+- **OpenSSL Security Bump**: Updated the latest managed CPython 3.11 through 3.16 builds to include OpenSSL 3.5.10.
+- **Dynamic Package Override Handling (Preview)**: Adds warnings when version-scoped overrides or exclusions target dynamic local packages, with support for rejecting them via `reject-dynamic-version-exact`.
+- **Docs Shell Syntax Fix**: Quoted version specifiers across documentation shell commands to prevent shells from misinterpreting `>` as stream redirection.
 
 ### Breaking Changes
 None.
----
-**[pandas-dev/pandas v3.1.2](https://github.com/pandas-dev/pandas/releases/tag/v3.1.2)**
-
-### Summary
-pandas 3.1.2 is a targeted patch release focused on stability improvements across the 3.1.x release series. It provides essential regression and bug fixes, and upgrading is recommended for all teams currently running pandas 3.1.x.
-
-### Highlights
-* **Regression Fixes:** Resolves regressions introduced in earlier 3.1.x iterations to restore expected behavior.
-* **Bug Fixes:** Delivers targeted bug fixes improving general reliability across core operations.
-* **Drop-in Compatibility:** Fully backward-compatible patch designed for smooth, risk-free upgrades via PyPI and conda-forge.
-
-### Breaking Changes
-None. As a patch release, this version contains no breaking changes.
