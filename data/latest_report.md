@@ -1,14 +1,14 @@
-# GitHub New Releases Report 2026-12-02
+# GitHub New Releases Report 2026-12-04
 
-**[astral-sh/uv 0.13.12](https://github.com/astral-sh/uv/releases/tag/0.13.12)**
+**[marimo-team/marimo 0.26.1](https://github.com/marimo-team/marimo/releases/tag/0.26.1)**
 
 ### Summary
-uv 0.13.12 delivers updated OpenSSL dependencies across managed CPython installations alongside stricter handling for dynamic local package overrides. It also addresses documentation formatting to prevent shell redirection pitfalls when using version specifiers.
+Marimo 0.26.1 delivers a massive performance overhaul across the kernel, editor, and server, allowing 500-cell notebooks to open up to 5x faster. This update also introduces agent pairing support for Antigravity alongside important security, execution, and state stability fixes.
 
 ### Highlights
-- **OpenSSL Security Bump**: Updated the latest managed CPython 3.11 through 3.16 builds to include OpenSSL 3.5.10.
-- **Dynamic Package Override Handling (Preview)**: Adds warnings when version-scoped overrides or exclusions target dynamic local packages, with support for rejecting them via `reject-dynamic-version-exact`.
-- **Docs Shell Syntax Fix**: Quoted version specifiers across documentation shell commands to prevent shells from misinterpreting `>` as stream redirection.
+* **Dramatic Performance Boost**: Features over 40 optimizations—including lazy editor mounting, deferred imports, and optimized graph traversal—cutting notebook load times in half and drastically speeding up cell execution, saving, and scrolling.
+* **Antigravity Agent Pairing**: Integrates Antigravity into `marimo pair connect`, allowing notebook messages to be sent directly to Antigravity sessions in the `agy` CLI, desktop app, and IDE.
+* **Security & Execution Fixes**: Blocks unauthorized host WebSocket requests to prevent source code leaks in run-mounted apps, resolves autosave overwrites during external file edits (`--watch`), and ensures `@mo.cache` retains cached values across cell reruns.
 
 ### Breaking Changes
-None.
+None. This is a backward-compatible release.
