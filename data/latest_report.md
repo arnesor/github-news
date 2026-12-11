@@ -1,14 +1,27 @@
-# GitHub New Releases Report 2026-12-10
+# GitHub New Releases Report 2026-12-11
 
-**[numpy/numpy v2.5.5](https://github.com/numpy/numpy/releases/tag/v2.5.5)**
+**[astral-sh/ruff 0.17.7](https://github.com/astral-sh/ruff/releases/tag/0.17.7)**
 
 ### Summary
-NumPy 2.5.5 is an unusually large patch release delivering critical stability improvements across string handling, GIL management, and core array operations for Python 3.12–3.15. It incorporates 37 merged pull requests, addressing multiple segfaults, thread-safety issues, and memory leaks ahead of the upcoming 2.6.0 release.
+Ruff 0.17.7 introduces preview support for PEP 723 inline script metadata and brings a massive naming overhaul to 196 lint rules for better clarity and consistency. The release also includes diagnostic rendering performance boosts, CLI output enhancements, and fixes for Python 3.15 preview syntax.
 
 ### Highlights
-- **Thread Safety & GIL Handling**: Corrected error-handling paths across `nditer`, ufuncs, sorting routines, and datetime parsing to ensure the GIL is properly acquired before raising errors or warnings.
-- **StringDType & Search Fixes**: Resolved memory allocation checks, `loadtxt` crashes, and byte/codepoint confusion in string fastsearch methods (`startswith`, `endswith`).
-- **Execution & Memory Leak Fixes**: Patched a segfault in `ufunc.at` for `nin=0`, eliminated reference leaks in multi-output ufuncs, and fixed a hang in `ndarray.take` on zero-sized axes.
+- **PEP 723 Inline Script Configuration (Preview)**: Ruff can now parse and respect inline configuration in standalone Python scripts.
+- **Massive Rule Renaming (196 Rules)**: Standardized rule naming across multiple plugins (e.g., distinguishing "parameter" vs. "argument" and clarifying docstring rules). CLI warnings and errors now also display rule names directly.
+- **Performance & Parser Improvements**: Optimized diagnostic rendering, eliminated quadratic overhead in GitLab report fingerprints, and resolved unpacking syntax edge cases for upcoming Python 3.15 features.
 
 ### Breaking Changes
-⚠️ **Type Casting Change**: Casting a structured void dtype or subarray dtype to `numpy.dtypes.StringDType` now raises a `TypeError` instead of interpreting raw memory bytes as UTF-8 ([#33298](https://github.com/numpy/numpy/pull/33298)).
+⚠️ **Potential configuration friction:** While rule codes remain unchanged, 196 rules have been renamed (e.g., `builtin-argument-shadowing` $\to$ `builtin-parameter-shadowing`, `missing-type-function-argument` $\to$ `unannotated-parameter`). If your configuration, inline comments (`# noqa`), or scripts rely on rule names rather than codes, review the updated naming list to avoid configuration warnings (`RUF102`).
+---
+**[astral-sh/uv 0.13.14](https://github.com/astral-sh/uv/releases/tag/0.13.14)**
+
+### Summary
+uv 0.13.14 introduces preview support for PyPI publish attestations alongside improved CLI error recovery suggestions for common workflows. This release also standardizes CLI exit codes across various failure modes and brings several resolver and lockfile bug fixes.
+
+### Highlights
+- **PyPI Publish Attestations (Preview)**: Added preview support via `pypi-attestations` to generate and upload attestations to PyPI during trusted publishing workflows.
+- **Graceful Configuration Parsing**: uv now warns about and skips unknown configuration keys rather than failing, simplifying cross-environment config management.
+- **CLI Exit Code Standardizations**: Fixed and unified exit codes across download drops, wheel format errors, and build/publish failures to ensure predictable CI/CD failure reporting.
+
+### Breaking Changes
+None. However, exit codes for several error states (such as mid-stream download drops, missing script lockfiles, and invalid publish metadata) were standardized, which may affect scripts that rely on specific non-zero exit codes.
