@@ -7,12 +7,12 @@
     "pola-rs/polars": "py-2.2.0",
     "psf/black": "26.12.0",
     "pytest-dev/pytest": "9.2.0",
-    "python-poetry/poetry": "2.5.3",
+    "python-poetry/poetry": "2.5.4",
     "unionai-oss/pandera": "v0.37.1",
     "wntrblm/nox": "2026.12.24",
     "duckdb/duckdb": "v2.0.1",
     "ibis-project/ibis": "12.0.0",
     "narwhals-dev/narwhals": "v2.31.0",
-    "numpy/numpy": "v2.5.5",
+    "numpy/numpy": "v2.6.0",
     "marimo-team/marimo": "0.26.1"
 }
